@@ -106,7 +106,7 @@ async function loadPublicProjects(){
   const {data,error}=await neon.from("portfolio_projects").select("id,title,description,category,live_url,source_url,design_url,image_url,featured,sort_order").eq("published",true).order("sort_order",{ascending:true});
   if(error){grid.innerHTML='<article class="card"><p>تعذر تحميل المشاريع حاليًا. حاول تحديث الصفحة لاحقًا.</p></article>';return;}
   if(!data?.length){grid.innerHTML='<article class="card"><p>لا توجد مشاريع منشورة حتى الآن.</p></article>';return;}
-  grid.innerHTML=data.map(p=>'<article class="card project reveal">'+(p.image_url?'<img class="project-cover" loading="lazy" src="'+safe(p.image_url)+'" alt="معاينة '+safe(p.title)+'">':'')+'<span class="tag">'+safe(p.category||"WEB PROJECT")+'</span><h3>'+safe(p.title)+'</h3><p>'+safe(p.description)+'</p><div class="project-links">'+link(p.live_url,"عرض الموقع")+link(p.source_url,"الكود على GitHub")+link(p.design_url,"عرض التصميم")+'</div></article>').join("");
+  grid.innerHTML=data.map(p=>'<article class="card project reveal">'+(p.image_url?'<img class="project-cover" loading="lazy" src="'+safe(p.image_url)+'" alt="معاينة '+safe(p.title)+'">':'')+'<span class="tag">'+safe(p.category||"WEB PROJECT")+'</span><h3>'+safe(p.title)+'</h3><p>'+safe(p.description)+'</p><div class="project-links">'+link(p.live_url,"عرض الموقع")+link(p.design_url,"عرض التصميم")+'</div></article>').join("");
 }
 function clearForm(){ $("projectForm").reset();$("projectId").value="";$("projectPublished").checked=true;$("projectSave").textContent="حفظ المشروع"; }
 async function loadAdminProjects(){
