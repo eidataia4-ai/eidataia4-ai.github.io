@@ -55,6 +55,8 @@
 <article class="card reveal"><span class="tag">CUSTOM · WEB SYSTEM</span><h3>نظام ويب مخصص</h3><p class="price">45,000 <small>جنيه · يبدأ من</small></p><p>أنظمة حسب الطلب تشمل حسابات مستخدمين وصلاحيات ولوحات تحكم وقواعد بيانات وفق نطاق المشروع.</p><a class="btn" style="margin-top:18px" href="https://wa.me/201153899605?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%88%D9%8A%D8%A8%20%D9%85%D8%AE%D8%B5%D8%B5%20%D9%85%D9%86%20TATA">ناقش مشروعك</a></article>
 </div><p style="color:var(--muted);font-size:13px;margin-top:20px">الأسعار مبدئية وقابلة للتغيير حسب المتطلبات ونطاق العمل. لا تشمل الاستضافة أو الدومين أو رسوم بوابات الدفع والخدمات الخارجية. يتم تحديد السعر النهائي والمدة بعد مراجعة تفاصيل المشروع والاتفاق عليها.</p></div></section>
 <section id="work" class="section"><div class="wrap"><div class="sectionhead reveal"><small>SELECTED PROJECTS</small><h2>مشاريع من أعمالي</h2><p>المشاريع المنشورة وروابط الكود والتصميم عند توافرها.</p></div><div class="grid portfolio" id="portfolioGrid">
+<article class="card project"><span class="tag">E-COMMERCE</span><h3>منارة الإسلام | Manaret Al Islam</h3><p>متجر إلكتروني للأدوات المنزلية وأدوات المطبخ، مع تصفح المنتجات وتفاصيلها وسلة التسوق وإرسال الطلبات.</p><div class="project-links"><a class="btn" href="https://minarat-al-islam.vercel.app/" target="_blank" rel="noopener noreferrer">زيارة المتجر ↗</a></div></article>
+
 <article class="card project"><span class="tag">E-COMMERCE</span><h3>Lady Store</h3><p>متجر إلكتروني للأزياء والإكسسوارات.</p><div class="project-links"><a class="btn" href="https://ladystore.vercel.app/" target="_blank" rel="noopener noreferrer">عرض الموقع ↗</a></div></article>
 <article class="card project"><span class="tag">SUPERMARKET</span><h3>Khaled Hassan Supermarket</h3><p>متجر إلكتروني للمنتجات الغذائية واحتياجات المنزل.</p><div class="project-links"><a class="btn" href="https://supermarket-khaled.onrender.com" target="_blank" rel="noopener noreferrer">عرض الموقع ↗</a></div></article>
 <article class="card project"><span class="tag">ONLINE STORE</span><h3>Al Toop Store</h3><p>متجر للأدوات المنزلية والإكسسوارات الصغيرة.</p><div class="project-links"><span class="tag">رابط العرض قريبًا</span></div></article>
@@ -102,8 +104,13 @@ const link=(url,label)=>url?'<a class="btn" href="'+safe(url)+'" target="_blank"
 async function loadProjects(){
  try{
   const {data,error}=await neon.from("portfolio_projects").select("id,title,description,category,live_url,design_url,image_url,sort_order").eq("published",true).order("sort_order",{ascending:true});
-  if(error||!Array.isArray(data)||!data.length)return;
-  grid.innerHTML=data.map(p=>'<article class="card project">'+(p.image_url?'<img class="project-cover" loading="lazy" src="'+safe(p.image_url)+'" alt="معاينة '+safe(p.title)+'">':'')+'<span class="tag">'+safe(p.category||"WEB PROJECT")+'</span><h3>'+safe(p.title)+'</h3><p>'+safe(p.description||"")+'</p><div class="project-links">'+link(p.live_url,"عرض الموقع")+link(p.design_url,"عرض التصميم")+'</div></article>').join("");
+  if(error||!Array.isArray(data))return;
+  const projects=[...data];
+  if(!projects.some(p=>(p.title||"").includes("منارة الإسلام")||(p.title||"").toLowerCase().includes("manaret al islam"))){
+   projects.unshift({title:"منارة الإسلام | Manaret Al Islam",description:"متجر إلكتروني للأدوات المنزلية وأدوات المطبخ، مع تصفح المنتجات وتفاصيلها وسلة التسوق وإرسال الطلبات.",category:"E-COMMERCE",live_url:"https://minarat-al-islam.vercel.app/",design_url:null,image_url:null});
+  }
+  if(!projects.length)return;
+  grid.innerHTML=projects.map(p=>'<article class="card project">'+(p.image_url?'<img class="project-cover" loading="lazy" src="'+safe(p.image_url)+'" alt="معاينة '+safe(p.title)+'">':'')+'<span class="tag">'+safe(p.category||"WEB PROJECT")+'</span><h3>'+safe(p.title)+'</h3><p>'+safe(p.description||"")+'</p><div class="project-links">'+link(p.live_url,"عرض الموقع")+link(p.design_url,"عرض التصميم")+'</div></article>').join("");
  }catch(err){console.warn("Portfolio API unavailable; showing local project cards.",err);}
 }
 loadProjects();
